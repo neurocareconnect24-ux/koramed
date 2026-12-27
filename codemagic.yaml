@@ -1,6 +1,41 @@
 workflows:
-  ios-consultia-release:
-    name: ConsultIA iOS Build (iPhone & iPad)
+  ios-koramed-appstore:
+    name: KoraMed iOS App Store & TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.bonkano.consultia.consultIa
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods dependencies
+        script: |
+          find . -name "Podfile" -execdir pod install \;
+      - name: Build signed IPA for App Store
+        script: |
+          flutter build ipa --release \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  ios-koramed-unsigned:
+    name: KoraMed iOS Build (Sans signature)
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
@@ -19,8 +54,7 @@ workflows:
           flutter build ios --release --no-codesign
           mkdir -p Payload
           cp -r build/ios/iphoneos/Runner.app Payload/
-          zip -r ConsultIA_iOS_v1.0.0.ipa Payload
+          zip -r KoraMed_iOS_v1.0.0.ipa Payload
     artifacts:
-      - build/ios/ipa/*.ipa
-      - ConsultIA_iOS_v1.0.0.ipa
+      - KoraMed_iOS_v1.0.0.ipa
       - /tmp/xcodebuild_logs/*.log
