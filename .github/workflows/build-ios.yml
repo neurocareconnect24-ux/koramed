@@ -1,0 +1,35 @@
+name: Build ConsultIA iOS (.ipa)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ios:
+    name: Build iPhone / iPad IPA on macOS
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build iOS Release (No Codesign)
+        run: |
+          flutter build ios --release --no-codesign
+          mkdir -p Payload
+          cp -r build/ios/iphoneos/Runner.app Payload/
+          zip -r ConsultIA_iOS_v1.0.0.ipa Payload
+
+      - name: Upload iPhone IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ConsultIA_iOS_v1.0.0-ipa
+          path: ConsultIA_iOS_v1.0.0.ipa

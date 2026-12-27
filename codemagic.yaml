@@ -1,0 +1,26 @@
+workflows:
+  ios-consultia-release:
+    name: ConsultIA iOS Build (iPhone & iPad)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods dependencies
+        script: |
+          find . -name "Podfile" -execdir pod install \;
+      - name: Build iOS App (.ipa)
+        script: |
+          flutter build ios --release --no-codesign
+          mkdir -p Payload
+          cp -r build/ios/iphoneos/Runner.app Payload/
+          zip -r ConsultIA_iOS_v1.0.0.ipa Payload
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - ConsultIA_iOS_v1.0.0.ipa
+      - /tmp/xcodebuild_logs/*.log

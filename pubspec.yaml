@@ -1,0 +1,57 @@
+name: consult_ia
+description: "ConsultIA - Assistant médical IA de rédaction automatique de comptes-rendus de consultation pour tous les praticiens."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management & Utils
+  get: ^4.7.2
+  nb_utils: ^7.1.4
+  google_fonts: ^6.2.1
+  intl: ^0.20.2
+
+  # Network & Storage
+  http: ^1.3.0
+  url_launcher: ^6.3.1
+  get_storage: ^2.1.1
+  flutter_secure_storage: ^9.2.4
+
+  # Audio Recording & Device Permissions
+  record: ^6.2.1
+  permission_handler: ^12.0.0+1
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  wakelock_plus: ^1.2.10
+
+  # PDF Generation, Printing & Sharing
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  share_plus: ^10.1.4
+  image: 4.8.0
+
+  # E-ordonnance : identifiants, empreinte de signature, QR code & logo SVG
+  uuid: ^4.5.1
+  crypto: ^3.0.6
+  qr_flutter: ^4.1.0
+  flutter_svg: ^2.1.0
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - env.json
+    - assets/images/
+
