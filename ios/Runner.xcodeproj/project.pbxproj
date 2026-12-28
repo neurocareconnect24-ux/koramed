@@ -368,6 +368,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = S5P9PXJ4TV;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bonkano.consultia.consultIa;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -547,6 +549,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = S5P9PXJ4TV;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bonkano.consultia.consultIa;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -569,6 +573,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = S5P9PXJ4TV;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bonkano.consultia.consultIa;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -614,4 +620,5 @@
 	};
 	rootObject = 97C146E61CF9000F007C117D /* Project object */;
 }
+
 

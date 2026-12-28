@@ -27,7 +27,8 @@ workflows:
           echo "=== Profiles ==="
           ls -la "$HOME/Library/MobileDevice/Provisioning Profiles/" || true
           keychain add-certificates
-          xcode-project use-profiles
+          security find-identity -v -p codesigning || true
+          xcode-project use-profiles --warn-only
       - name: Get Flutter packages
         script: |
           flutter pub get
