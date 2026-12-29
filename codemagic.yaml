@@ -36,24 +36,24 @@ workflows:
           PROFILE_FILE=$(ls "$HOME/Library/MobileDevice/Provisioning Profiles/"*.mobileprovision | head -n 1)
           PROFILE_PLIST=$(mktemp)
           security cms -D -i "$PROFILE_FILE" > "$PROFILE_PLIST"
-          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$PROFILE_PLIST")
-          TEAM_ID=$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$PROFILE_PLIST")
+          export PROFILE_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$PROFILE_PLIST")
+          export TEAM_ID=$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$PROFILE_PLIST")
           echo "Detected Profile: $PROFILE_NAME | Team: $TEAM_ID"
-          python3 - <<PY
+          python3 - <<'PY'
+          import os, re
+          team_id = os.environ["TEAM_ID"]
+          profile_name = os.environ["PROFILE_NAME"]
           p = "ios/Runner.xcodeproj/project.pbxproj"
           txt = open(p, "r", encoding="utf-8").read()
-          old = 'PRODUCT_BUNDLE_IDENTIFIER = com.bonkano.consultia.consultIa;'
           new = (
               'CODE_SIGN_IDENTITY = "Apple Distribution";\n'
               '\t\t\t\tCODE_SIGN_STYLE = Manual;\n'
-              f'\t\t\t\tDEVELOPMENT_TEAM = {TEAM_ID};\n'
-              f'\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "{PROFILE_NAME}";\n'
+              f'\t\t\t\tDEVELOPMENT_TEAM = {team_id};\n'
+              f'\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "{profile_name}";\n'
               '\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.bonkano.consultia.consultIa;'
           )
-          # Replace existing Runner settings cleanly
-          import re
           txt = re.sub(
-              r'CODE_SIGN_STYLE = Automatic;\s*DEVELOPMENT_TEAM = S5P9PXJ4TV;\s*PRODUCT_BUNDLE_IDENTIFIER = com\.bonkano\.consultia\.consultIa;',
+              r'CODE_SIGN_STYLE = Automatic;\s*DEVELOPMENT_TEAM = \w+;\s*PRODUCT_BUNDLE_IDENTIFIER = com\.bonkano\.consultia\.consultIa;',
               new,
               txt,
           )
