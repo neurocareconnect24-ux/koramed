@@ -19,6 +19,8 @@ class StorageService extends GetxService {
   static const String _keyLocalReports = 'local_copilot_reports';
   static const String _keyPatients = 'consult_ia_patients';
   static const String _keySecurePassword = 'consult_ia_user_password';
+  static const String _keySecureSignaturePin = 'koramed_signature_pin';
+  static const String _keyBiometricSignEnabled = 'koramed_biometric_sign_enabled';
 
   static const String _keyFreeCredits = 'consult_ia_free_credits';
   static const String _keyPaidCredits = 'consult_ia_paid_credits';
@@ -30,6 +32,7 @@ class StorageService extends GetxService {
   final Rx<PractitionerProfile> practitioner = PractitionerProfile().obs;
   final RxBool isLoggedIn = false.obs;
   final RxList<PatientItem> patients = <PatientItem>[].obs;
+  final RxBool biometricSignEnabled = true.obs;
 
   final RxInt freeCreditsRemaining = kDefaultFreeReportsQuota.obs;
   final RxInt paidCreditsRemaining = 0.obs;
@@ -55,6 +58,7 @@ class StorageService extends GetxService {
 
     _loadPatientsFromBox();
     _loadSubscriptionFromBox();
+    biometricSignEnabled.value = _box.read(_keyBiometricSignEnabled) != false;
     return this;
   }
 
@@ -264,6 +268,27 @@ class StorageService extends GetxService {
     } catch (_) {
       return null;
     }
+  }
+
+  Future<void> saveSignaturePin(String pin) async {
+    await _box.write(_keySecureSignaturePin, pin);
+    try {
+      await _secure.write(key: _keySecureSignaturePin, value: pin);
+    } catch (_) {}
+  }
+
+  Future<String?> readSignaturePin() async {
+    try {
+      final sec = await _secure.read(key: _keySecureSignaturePin);
+      if (sec != null && sec.isNotEmpty) return sec;
+    } catch (_) {}
+    final fallback = _box.read(_keySecureSignaturePin);
+    return fallback is String && fallback.isNotEmpty ? fallback : null;
+  }
+
+  Future<void> setBiometricSignEnabled(bool enabled) async {
+    biometricSignEnabled.value = enabled;
+    await _box.write(_keyBiometricSignEnabled, enabled);
   }
 
   List<CopilotReportItem> getLocalReports() {

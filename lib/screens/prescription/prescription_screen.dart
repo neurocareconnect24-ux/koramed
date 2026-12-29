@@ -11,6 +11,7 @@ import '../../models/prescription_model.dart';
 import '../../services/pdf_service.dart';
 import '../../services/prescription_extractor.dart';
 import '../../services/prescription_service.dart';
+import '../../services/signature_auth_service.dart';
 import '../../services/storage_service.dart';
 import '../../theme/app_theme.dart';
 import '../patients/patients_controller.dart';
@@ -163,6 +164,11 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
 
   Future<void> _signPrescription() async {
     if (_isSigning) return;
+
+    // Demande de confirmation biométrique ou Code PIN praticien avant signature
+    final confirmed = await SignatureAuthService.confirmPractitionerIdentity(context);
+    if (!confirmed) return;
+
     setState(() => _isSigning = true);
     try {
       // Si un nom a été saisi sans patient sélectionné, on le rattache/crée dans le gestionnaire de patients

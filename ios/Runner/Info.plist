@@ -26,6 +26,8 @@
     <true/>
     <key>NSMicrophoneUsageDescription</key>
     <string>ConsultIA utilise le microphone pour écouter la consultation médicale et rédiger automatiquement le compte-rendu structuré.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>KoraMed utilise Face ID pour confirmer l'identité du praticien lors de la signature électronique des ordonnances.</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>ConsultIA permet d'enregistrer et partager vos comptes-rendus médicaux en PDF.</string>
     <key>NSPhotoLibraryUsageDescription</key>

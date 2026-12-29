@@ -37,11 +37,12 @@ dependencies:
   share_plus: ^10.1.4
   image: 4.8.0
 
-  # E-ordonnance : identifiants, empreinte de signature, QR code & logo SVG
+  # E-ordonnance : identifiants, empreinte de signature, QR code, biométrie & logo SVG
   uuid: ^4.5.1
   crypto: ^3.0.6
   qr_flutter: ^4.1.0
   flutter_svg: ^2.1.0
+  local_auth: ^2.3.0
 
 
 dev_dependencies:

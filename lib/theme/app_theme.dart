@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  // Charte officielle KoraMed
-  static const Color primary = Color(0xFF0C4B43); // Vert émeraude profond
+  // Charte professionnelle KoraMed (Émeraude médical + Ardoise clinique)
+  static const Color primary = Color(0xFF0C4B43); // Vert émeraude profond (marque & en-têtes)
   static const Color primaryDark = Color(0xFF08352F);
   static const Color primaryLight = Color(0xFFE6F4F1);
-  static const Color accent = Color(0xFF10B981); // Vert menthe (boutons / valide)
+  static const Color accent = Color(0xFF10B981); // Vert menthe (actions & validations)
   static const Color aiCyan = Color(0xFF06B6D4); // Bleu cyan (accent IA / écoute)
-  static const Color background = Color(0xFFF8FAFC); // Fond très clair
+  static const Color background = Color(0xFFF8FAFC); // Fond ardoise très clair
   static const Color surface = Colors.white;
-  static const Color textPrimary = Color(0xFF0C4B43);
-  static const Color textSecondary = Color(0xFF64748B);
-  static const Color border = Color(0xFFD1D5DB);
+  static const Color textPrimary = Color(0xFF0F172A); // Ardoise foncée professionnelle (lisibilité maximale)
+  static const Color textSecondary = Color(0xFF64748B); // Ardoise neutre
+  static const Color border = Color(0xFFE2E8F0); // Bordure fine et douce
   static const Color danger = Color(0xFFDC2626);
   static const Color warning = Color(0xFFD97706);
   static const Color success = Color(0xFF10B981);

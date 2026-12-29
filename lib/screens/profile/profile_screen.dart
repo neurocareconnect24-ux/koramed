@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../configs.dart';
+import '../../services/signature_auth_service.dart';
 import '../../services/storage_service.dart';
 import '../../theme/app_theme.dart';
 import '../auth/login_screen.dart';
@@ -399,6 +400,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ],
                         ),
                         const Divider(height: 16, color: AppColors.border),
+                        TextButton.icon(
+                          onPressed: () => SignatureAuthService.setupOrChangePinDialog(context),
+                          icon: const Icon(Icons.pin_outlined, size: 18),
+                          label: const Text(
+                            'Configurer / Modifier mon Code PIN de signature (e-Ordonnance)',
+                            style: TextStyle(fontSize: 13),
+                          ),
+                        ),
                         TextButton.icon(
                           onPressed: () => _confirmDeleteAccount(context),
                           style: TextButton.styleFrom(
