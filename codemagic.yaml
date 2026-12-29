@@ -19,6 +19,10 @@ workflows:
     scripts:
       - name: Set up code signing settings on Xcode project
         script: |
+          set -e
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          find "$HOME/Library" -name "*.mobileprovision" -exec cp -n {} "$HOME/Library/MobileDevice/Provisioning Profiles/" \; 2>/dev/null || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles/" || true
           xcode-project use-profiles --warn-only
       - name: Get Flutter packages
         script: |
@@ -29,21 +33,34 @@ workflows:
       - name: Build signed IPA for App Store
         script: |
           set -e
-          flutter build ios --config-only --release
-          xcodebuild -workspace ios/Runner.xcworkspace \
-            -scheme Runner \
-            -configuration Release \
-            -sdk iphoneos \
-            -archivePath build/ios/archive/Runner.xcarchive \
-            archive \
-            CODE_SIGN_STYLE=Manual \
-            DEVELOPMENT_TEAM=S5P9PXJ4TV \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="KoraMed App Store"
-          xcodebuild -exportArchive \
-            -archivePath build/ios/archive/Runner.xcarchive \
-            -exportOptionsPlist /Users/builder/export_options.plist \
-            -exportPath build/ios/ipa
+          PROFILE_FILE=$(ls "$HOME/Library/MobileDevice/Provisioning Profiles/"*.mobileprovision | head -n 1)
+          PROFILE_PLIST=$(mktemp)
+          security cms -D -i "$PROFILE_FILE" > "$PROFILE_PLIST"
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$PROFILE_PLIST")
+          TEAM_ID=$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$PROFILE_PLIST")
+          echo "Detected Profile: $PROFILE_NAME | Team: $TEAM_ID"
+          python3 - <<PY
+          p = "ios/Runner.xcodeproj/project.pbxproj"
+          txt = open(p, "r", encoding="utf-8").read()
+          old = 'PRODUCT_BUNDLE_IDENTIFIER = com.bonkano.consultia.consultIa;'
+          new = (
+              'CODE_SIGN_IDENTITY = "Apple Distribution";\n'
+              '\t\t\t\tCODE_SIGN_STYLE = Manual;\n'
+              f'\t\t\t\tDEVELOPMENT_TEAM = {TEAM_ID};\n'
+              f'\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = "{PROFILE_NAME}";\n'
+              '\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.bonkano.consultia.consultIa;'
+          )
+          # Replace existing Runner settings cleanly
+          import re
+          txt = re.sub(
+              r'CODE_SIGN_STYLE = Automatic;\s*DEVELOPMENT_TEAM = S5P9PXJ4TV;\s*PRODUCT_BUNDLE_IDENTIFIER = com\.bonkano\.consultia\.consultIa;',
+              new,
+              txt,
+          )
+          open(p, "w", encoding="utf-8").write(txt)
+          PY
+          flutter build ipa --release \
+            --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
